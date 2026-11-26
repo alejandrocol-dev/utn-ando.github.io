@@ -1,81 +1,264 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UTN Ando</title>
-<style>
-  :root { --bg:#f6f5f1; --card:#fff; --fg:#1d1d1b; --muted:#6b6a65; --line:#e2e0d8; --accent:#2f5d50; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#151614; --card:#1e201d; --fg:#ecebe6; --muted:#9a9990; --line:#2e302c; --accent:#8cc4b0; }
+<title>UTN Ando: guías de estudio de Ingeniería en Sistemas (UTN-FRT)</title>
+<meta name="description" content="Guías de estudio gratis para Ingeniería en Sistemas de la UTN-FRT, hechas por estudiantes: Sistemas Operativos, Análisis Matemático II, Física II, Bases de Datos, Economía, Diseño de Sistemas y más, con laboratorios interactivos y parciales resueltos.">
+<link rel="canonical" href="https://utn-ando.github.io/">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#f4f6f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161d" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="UTN Ando">
+<meta property="og:title" content="UTN Ando: guías de estudio de Ingeniería en Sistemas">
+<meta property="og:description" content="Todas las guías de estudio del grupo en un solo lugar: teoría, laboratorios interactivos y parciales resueltos de 2.º y 3.er año.">
+<meta property="og:url" content="https://utn-ando.github.io/">
+<meta property="og:image" content="https://utn-ando.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="UTN Ando, guías de estudio de Ingeniería en Sistemas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "UTN Ando",
+  "url": "https://utn-ando.github.io/",
+  "inLanguage": "es-AR",
+  "description": "Guías de estudio para Ingeniería en Sistemas de la UTN Facultad Regional Tucumán, hechas por estudiantes.",
+  "about": { "@type": "CollegeOrUniversity", "name": "Universidad Tecnológica Nacional, Facultad Regional Tucumán" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://franco704.github.io/operando-ando/", "name": "Sistemas Operativos" },
+      { "@type": "ListItem", "position": 2, "url": "https://franco704.github.io/integrando-ando/", "name": "Análisis Matemático II" },
+      { "@type": "ListItem", "position": 3, "url": "https://franco704.github.io/induciendo-ando/", "name": "Física II" },
+      { "@type": "ListItem", "position": 4, "url": "https://juampy7.github.io/Aprediendo-Paradigmas-de-Programacion/", "name": "Paradigmas de Programación" },
+      { "@type": "ListItem", "position": 5, "url": "https://ggr14.github.io/sintaxiando-ando/", "name": "Sintaxis y Semántica de los Lenguajes" },
+      { "@type": "ListItem", "position": 6, "url": "https://franco704.github.io/economizar/", "name": "Economía" },
+      { "@type": "ListItem", "position": 7, "url": "https://franco704.github.io/backeando-ando/", "name": "Desarrollo de Software: backend" },
+      { "@type": "ListItem", "position": 8, "url": "https://franco704.github.io/fronteando-ando/", "name": "Desarrollo de Software: frontend" },
+      { "@type": "ListItem", "position": 9, "url": "https://franco704.github.io/disenando-ando/", "name": "Diseño de Sistemas de Información" },
+      { "@type": "ListItem", "position": 10, "url": "https://franco704.github.io/iterando-ando/", "name": "Análisis Numérico (Matemática Superior)" },
+      { "@type": "ListItem", "position": 11, "url": "https://franco704.github.io/modulando-ando/", "name": "Comunicación de Datos" },
+      { "@type": "ListItem", "position": 12, "url": "https://franco704.github.io/probando-ando/", "name": "Probabilidad y Estadística" },
+      { "@type": "ListItem", "position": 13, "url": "https://franco704.github.io/consultando-ando/", "name": "Bases de Datos (Gestión de Datos)" }
+    ]
   }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
-  main { max-width:880px; margin:0 auto; padding:40px 16px 64px; }
-  h1 { margin:0 0 4px; font-size:2rem; letter-spacing:-.02em; }
-  header p { margin:0 0 24px; color:var(--muted); }
-  input { width:100%; padding:12px 14px; font:inherit; color:inherit; background:var(--card);
-          border:1px solid var(--line); border-radius:10px; }
-  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
-  h2 { margin:32px 0 12px; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
-  ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
-  a { display:block; height:100%; padding:14px 16px; background:var(--card); border:1px solid var(--line);
-      border-radius:10px; color:inherit; text-decoration:none; }
-  a:hover, a:focus-visible { border-color:var(--accent); }
-  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  .autor { display:block; margin-top:4px; font-size:.8rem; color:var(--muted); }
-  #estado { color:var(--muted); }
+}
+</script>
+<style>
+  :root {
+    --papel: #f4f6f7; --cuadro: #e3e8ec; --tinta: #172033; --tenue: #586377; --linea: #c8d0d8; --foco: #2350c8;
+    --f: 'Archivo', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --papel: #12161d; --cuadro: #1a2029; --tinta: #e6ebf2; --tenue: #95a2b5; --linea: #2c3440; --foco: #8fb0ff; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  /* Hoja cuadriculada: el papel de los apuntes de cursada */
+  body {
+    margin: 0; color: var(--tinta); font: 400 1.0625rem/1.55 var(--f);
+    background-color: var(--papel);
+    background-image: linear-gradient(var(--cuadro) 1px, transparent 1px), linear-gradient(90deg, var(--cuadro) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  @media (min-width: 720px) { .envoltura { padding: 0 32px; } }
+
+  .cabecera { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+  .marca { font: 800 1.25rem/1 var(--f); font-stretch: 75%; text-decoration: none; letter-spacing: -.01em; }
+  .sumar { font-weight: 600; font-size: .95rem; text-underline-offset: 4px; }
+
+  .portada { padding: 56px 0 40px; }
+  h1 { margin: 0; max-width: 16ch; font: 800 clamp(2.6rem, 8vw, 5.4rem)/.92 var(--f); font-stretch: 62%; letter-spacing: -.01em; text-wrap: balance; }
+  .bajada { max-width: 58ch; margin: 24px 0 0; color: var(--tenue); font-size: 1.15rem; }
+
+  .buscar { display: block; max-width: 520px; margin-top: 32px; }
+  .buscar input {
+    width: 100%; padding: 14px 16px; font: inherit; font-size: 1rem; color: var(--tinta);
+    background: var(--papel); border: 2px solid var(--tinta); border-radius: 0;
+  }
+  .buscar input::placeholder { color: var(--tenue); }
+  .buscar input:focus-visible { outline-offset: 2px; }
+
+  .anio { margin-top: 48px; }
+  .anio h2 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--tinta); font: 700 1rem/1.2 var(--f); }
+  .guias { list-style: none; margin: 0; padding: 0; }
+  .guias li { border-bottom: 1px solid var(--linea); }
+
+  /* La guía es una fila: el gerundio grande es su nombre y toma el color de la guía al pasar */
+  .guia { display: grid; gap: 4px 32px; padding: 20px 0; text-decoration: none; }
+  .verbo {
+    font: 800 clamp(2.4rem, 7.2vw, 4.6rem)/.95 var(--f); font-stretch: 62%; letter-spacing: -.01em;
+    transition: color .18s ease;
+  }
+  .materia { margin: 6px 0 0; font-weight: 700; font-size: 1.1rem; }
+  .detalle { margin: 4px 0 0; max-width: 62ch; color: var(--tenue); font-size: .98rem; }
+  .autor { margin: 8px 0 0; color: var(--tenue); font-size: .88rem; }
+  .guia:hover .verbo, .guia:focus-visible .verbo { color: var(--c); }
+  .guia:hover .materia, .guia:focus-visible .materia { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--c); }
+  @media (prefers-color-scheme: dark) {
+    .guia { --c-claro: color-mix(in oklab, var(--c) 45%, white); }
+    .guia:hover .verbo, .guia:focus-visible .verbo { color: var(--c-claro); }
+    .guia:hover .materia, .guia:focus-visible .materia { text-decoration-color: var(--c-claro); }
+  }
+  @media (min-width: 820px) {
+    .guia { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; padding: 26px 0; }
+    .materia { margin-top: 0; }
+  }
+
+  .vacio { margin: 40px 0 0; font-size: 1.1rem; }
+  .pie { margin-top: 72px; padding: 32px 0 48px; border-top: 2px solid var(--tinta); color: var(--tenue); }
+  .pie p { margin: 0 0 8px; max-width: 62ch; }
+  .pie a { color: var(--tinta); font-weight: 600; text-underline-offset: 4px; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .verbo { transition: none; } }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>UTN Ando</h1>
-    <p>Todas las guías de estudio en un solo lugar.</p>
+<div class="envoltura">
+  <header class="cabecera">
+    <a class="marca" href="/">UTN Ando</a>
+    <a class="sumar" href="https://github.com/utn-ando/utn-ando.github.io#sumar-una-guía">Sumá tu guía</a>
   </header>
-  <input id="buscar" type="search" placeholder="Buscar materia…" aria-label="Buscar materia">
-  <div id="lista"><p id="estado">Cargando…</p></div>
-</main>
+
+  <main>
+    <section class="portada">
+      <h1>Guías de estudio de Ingeniería en Sistemas</h1>
+      <p class="bajada">Hechas por estudiantes de la UTN Facultad Regional Tucumán, gratis y abiertas. Cada guía tiene la teoría de la cátedra, laboratorios interactivos y parciales resueltos.</p>
+      <label class="buscar">
+        <input id="buscar" type="search" placeholder="Buscar materia o tema: SQL, semáforos, Gauss…" aria-label="Buscar una materia o un tema" autocomplete="off">
+      </label>
+    </section>
+
+    <!--
+      Para sumar una guía, copiá un <li> completo y cambiá:
+      href, --c (el color principal de tu guía), el verbo, la materia, el detalle y el autor.
+      Agregala también al JSON-LD del <head> y listo.
+    -->
+    <section class="anio" aria-labelledby="anio-2">
+      <h2 id="anio-2">Segundo año</h2>
+      <ul class="guias">
+        <li><a class="guia" href="https://franco704.github.io/operando-ando/" style="--c:#2154c2">
+          <span class="verbo">operando</span>
+          <div><p class="materia">Sistemas Operativos</p>
+          <p class="detalle">Terminal simulada, planificador, semáforos, banquero, memoria virtual y disco. Los TP 1 a 12 resueltos, separados en los cuatro parciales.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/integrando-ando/" style="--c:#8e2a7f">
+          <span class="verbo">integrando</span>
+          <div><p class="materia">Análisis Matemático II</p>
+          <p class="detalle">Laboratorios 3D de derivación e integración, ejercicios resueltos de los TP y finales resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/induciendo-ando/" style="--c:#9a6a12">
+          <span class="verbo">induciendo</span>
+          <div><p class="materia">Física II</p>
+          <p class="detalle">Simuladores de campos, circuitos, ondas y calor, los 19 trabajos prácticos y parciales y finales resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://juampy7.github.io/Aprediendo-Paradigmas-de-Programacion/" style="--c:#7a3fb5">
+          <span class="verbo">aprendiendo</span>
+          <div><p class="materia">Paradigmas de Programación</p>
+          <p class="detalle">POO con Java, Swing, SQL y JDBC para el primer parcial; Haskell y Prolog para el segundo. Cuestionarios, tarjetas de memoria y laboratorios.</p>
+          <p class="autor">Por juampy7</p></div>
+        </a></li>
+        <li><a class="guia" href="https://ggr14.github.io/sintaxiando-ando/" style="--c:#2346c8">
+          <span class="verbo">sintaxiando</span>
+          <div><p class="materia">Sintaxis y Semántica de los Lenguajes</p>
+          <p class="detalle">Teoría, gráficos de autómatas, defensas de TP, laboratorios con tiempo y simulacros de parcial.</p>
+          <p class="autor">Por ggr14</p></div>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="anio" aria-labelledby="anio-3">
+      <h2 id="anio-3">Tercer año</h2>
+      <ul class="guias">
+        <li><a class="guia" href="https://franco704.github.io/economizar/" style="--c:#0b7548">
+          <span class="verbo">economizar</span>
+          <div><p class="materia">Economía</p>
+          <p class="detalle">Microeconomía y macroeconomía con gráficas interactivas, los trabajos prácticos y los parciales de la cátedra resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/backeando-ando/" style="--c:#5b34cc">
+          <span class="verbo">backeando</span>
+          <div><p class="materia">Desarrollo de Software: backend</p>
+          <p class="detalle">Backend desde cero: POO, Git, C#, arquitectura, ASP.NET Core, Entity Framework, seguridad y pruebas.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/fronteando-ando/" style="--c:#c2410c">
+          <span class="verbo">fronteando</span>
+          <div><p class="materia">Desarrollo de Software: frontend</p>
+          <p class="detalle">Frontend desde cero: HTML, CSS, JavaScript y React, según las unidades 4 y 5 de la materia.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/disenando-ando/" style="--c:#1f4fb8">
+          <span class="verbo">diseñando</span>
+          <div><p class="materia">Diseño de Sistemas de Información</p>
+          <p class="detalle">Metodologías, arquitectura, interfaces, UX, procesos, patrones GRASP y GoF y pruebas, con los parciales resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/iterando-ando/" style="--c:#a8223a">
+          <span class="verbo">iterando</span>
+          <div><p class="materia">Análisis Numérico (Matemática Superior)</p>
+          <p class="detalle">Raíces, interpolación, regresión, EDO, Laplace y Fourier con gráficas interactivas, los TP 1 a 9 y los parciales resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/modulando-ando/" style="--c:#2450d6">
+          <span class="verbo">modulando</span>
+          <div><p class="materia">Comunicación de Datos</p>
+          <p class="detalle">Teoría, laboratorios interactivos, preguntas abiertas corregidas al instante y los parciales y finales de la cátedra resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/probando-ando/" style="--c:#1c6a4d">
+          <span class="verbo">probando</span>
+          <div><p class="materia">Probabilidad y Estadística</p>
+          <p class="detalle">Laboratorios interactivos, tablas, preguntas abiertas corregidas al instante y los TP 1 a 6 resueltos.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+        <li><a class="guia" href="https://franco704.github.io/consultando-ando/" style="--c:#3a3fb0">
+          <span class="verbo">consultando</span>
+          <div><p class="materia">Bases de Datos (Gestión de Datos)</p>
+          <p class="detalle">Modelo entidad-relación, álgebra, normalización, SQL, transacciones y NoSQL, con un motor SQLite real en el navegador.</p>
+          <p class="autor">Por franco704</p></div>
+        </a></li>
+      </ul>
+    </section>
+
+    <p class="vacio" id="vacio" hidden></p>
+  </main>
+
+  <footer class="pie">
+    <p>¿Hiciste una guía para otra materia? <a href="https://github.com/utn-ando/utn-ando.github.io#sumar-una-guía">Sumala al índice</a>.</p>
+    <p>UTN Ando no es un sitio oficial de la Universidad Tecnológica Nacional.</p>
+  </footer>
+</div>
+
 <script>
-  const lista = document.getElementById('lista');
-  let materias = [];
-
-  // El autor sale del subdominio de GitHub Pages, así no hay que escribirlo en el JSON.
-  const autor = url => new URL(url).hostname.split('.')[0];
-
-  function render(filtro = '') {
-    const f = filtro.trim().toLowerCase();
-    const visibles = materias.filter(m => m.materia.toLowerCase().includes(f));
-    const anios = [...new Set(visibles.map(m => m.anio))];
-    lista.replaceChildren(...anios.map(anio => {
-      const sec = document.createElement('section');
-      const h2 = document.createElement('h2');
-      h2.textContent = `Materias de ${anio}`;
-      const ul = document.createElement('ul');
-      for (const m of visibles.filter(v => v.anio === anio)) {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = m.url;
-        a.textContent = m.materia;
-        const s = document.createElement('span');
-        s.className = 'autor';
-        s.textContent = autor(m.url);
-        a.append(s);
-        li.append(a);
-        ul.append(li);
-      }
-      sec.append(h2, ul);
-      return sec;
-    }));
-    if (!visibles.length) lista.innerHTML = '<p id="estado">No hay materias con ese nombre.</p>';
-  }
-
-  fetch('materias.json')
-    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(data => { materias = data; render(); })
-    .catch(() => { lista.innerHTML = '<p id="estado">No se pudo cargar materias.json.</p>'; });
-
-  document.getElementById('buscar').addEventListener('input', e => render(e.target.value));
+  // El contenido ya está en el HTML (bueno para buscadores); esto solo filtra.
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const filas = [...document.querySelectorAll('.guias li')].map(li => [li, norm(li.textContent)]);
+  const vacio = document.getElementById('vacio');
+  document.getElementById('buscar').addEventListener('input', e => {
+    const q = norm(e.target.value.trim());
+    for (const [li, texto] of filas) li.hidden = !texto.includes(q);
+    document.querySelectorAll('.anio').forEach(s => { s.hidden = !s.querySelector('li:not([hidden])'); });
+    const nada = filas.every(([li]) => li.hidden);
+    vacio.hidden = !nada;
+    if (nada) vacio.textContent = `Ninguna guía menciona “${e.target.value.trim()}”. Probá con el nombre de la materia.`;
+  });
 </script>
 </body>
 </html>

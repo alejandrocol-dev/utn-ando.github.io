@@ -1,13 +1,17 @@
 # UTN Ando
 
-Hub con todas las guías: https://utn-ando.github.io
+Índice de guías de estudio de Ingeniería en Sistemas (UTN-FRT): https://utn-ando.github.io
 
-## Agregar una materia
+## Sumar una guía
 
-Editá `materias.json` (se puede hacer desde la web de GitHub con el lápiz) y sumá una línea:
+Todo está en `index.html` (se puede editar desde la web de GitHub con el lápiz):
 
-```json
-{ "anio": "3ero", "materia": "Nombre de la materia", "url": "https://tu-usuario.github.io/tu-repo/" }
-```
+1. Copiá un `<li>…</li>` completo dentro del año que corresponda.
+2. Cambiá el `href`, el color `--c` (el principal de tu guía), el verbo, la materia, el detalle y el autor.
+3. Sumala también a la lista del bloque `application/ld+json` del `<head>` (sirve para Google).
 
-Ojo con las comas: cada línea lleva una coma al final, menos la última. El autor se saca solo de la URL.
+En uno o dos minutos se publica sola.
+
+## Volver al hub desde tu guía
+
+Agregá en tu guía un link a `https://utn-ando.github.io/`, por ejemplo al final del índice lateral.
