@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UTN Ando</title>
+<style>
+  :root { --bg:#f6f5f1; --card:#fff; --fg:#1d1d1b; --muted:#6b6a65; --line:#e2e0d8; --accent:#2f5d50; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#151614; --card:#1e201d; --fg:#ecebe6; --muted:#9a9990; --line:#2e302c; --accent:#8cc4b0; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui, sans-serif; }
+  main { max-width:880px; margin:0 auto; padding:40px 16px 64px; }
+  h1 { margin:0 0 4px; font-size:2rem; letter-spacing:-.02em; }
+  header p { margin:0 0 24px; color:var(--muted); }
+  input { width:100%; padding:12px 14px; font:inherit; color:inherit; background:var(--card);
+          border:1px solid var(--line); border-radius:10px; }
+  input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+  h2 { margin:32px 0 12px; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  ul { list-style:none; margin:0; padding:0; display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); }
+  a { display:block; height:100%; padding:14px 16px; background:var(--card); border:1px solid var(--line);
+      border-radius:10px; color:inherit; text-decoration:none; }
+  a:hover, a:focus-visible { border-color:var(--accent); }
+  a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .autor { display:block; margin-top:4px; font-size:.8rem; color:var(--muted); }
+  #estado { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>UTN Ando</h1>
+    <p>Todas las guías de estudio en un solo lugar.</p>
+  </header>
+  <input id="buscar" type="search" placeholder="Buscar materia…" aria-label="Buscar materia">
+  <div id="lista"><p id="estado">Cargando…</p></div>
+</main>
+<script>
+  const lista = document.getElementById('lista');
+  let materias = [];
+
+  // El autor sale del subdominio de GitHub Pages, así no hay que escribirlo en el JSON.
+  const autor = url => new URL(url).hostname.split('.')[0];
+
+  function render(filtro = '') {
+    const f = filtro.trim().toLowerCase();
+    const visibles = materias.filter(m => m.materia.toLowerCase().includes(f));
+    const anios = [...new Set(visibles.map(m => m.anio))];
+    lista.replaceChildren(...anios.map(anio => {
+      const sec = document.createElement('section');
+      const h2 = document.createElement('h2');
+      h2.textContent = `Materias de ${anio}`;
+      const ul = document.createElement('ul');
+      for (const m of visibles.filter(v => v.anio === anio)) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = m.url;
+        a.textContent = m.materia;
+        const s = document.createElement('span');
+        s.className = 'autor';
+        s.textContent = autor(m.url);
+        a.append(s);
+        li.append(a);
+        ul.append(li);
+      }
+      sec.append(h2, ul);
+      return sec;
+    }));
+    if (!visibles.length) lista.innerHTML = '<p id="estado">No hay materias con ese nombre.</p>';
+  }
+
+  fetch('materias.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { materias = data; render(); })
+    .catch(() => { lista.innerHTML = '<p id="estado">No se pudo cargar materias.json.</p>'; });
+
+  document.getElementById('buscar').addEventListener('input', e => render(e.target.value));
+</script>
+</body>
+</html>
