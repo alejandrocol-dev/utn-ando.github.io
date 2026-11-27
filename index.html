@@ -118,6 +118,16 @@
     .materia { margin-top: 0; }
   }
 
+  .equipo { margin-top: 72px; }
+  .equipo h2 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--tinta); font: 700 1rem/1.2 var(--f); }
+  .equipo .bajada { margin-top: 16px; font-size: 1rem; }
+  .personas { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .persona { display: flex; align-items: center; gap: 16px; }
+  .persona img { width: 80px; height: 80px; flex: none; border: 2px solid var(--tinta); background: var(--cuadro); }
+  .persona .nombre { margin: 0; font: 800 1.35rem/1.05 var(--f); font-stretch: 75%; }
+  .persona .usuario { display: inline-block; margin-top: 4px; color: var(--tenue); font-size: .92rem; text-underline-offset: 4px; }
+  .persona .usuario:hover { color: var(--tinta); }
+
   .vacio { margin: 40px 0 0; font-size: 1.1rem; }
   .pie { margin-top: 72px; padding: 32px 0 48px; border-top: 2px solid var(--tinta); color: var(--tenue); }
   .pie p { margin: 0 0 8px; max-width: 62ch; }
@@ -238,6 +248,28 @@
     </section>
 
     <p class="vacio" id="vacio" hidden></p>
+
+    <section class="equipo" aria-labelledby="equipo">
+      <h2 id="equipo">El equipo original</h2>
+      <p class="bajada">Los que arrancamos UTN Ando. Si sumás tu guía, ya sos parte.</p>
+      <ul class="personas">
+        <li class="persona">
+          <img src="https://github.com/Franco704.png?size=160" alt="" width="80" height="80" loading="lazy">
+          <div><p class="nombre">Franco Germán Martínez Soria</p>
+          <a class="usuario" href="https://github.com/Franco704">@franco704</a></div>
+        </li>
+        <li class="persona">
+          <img src="https://github.com/Ggr14.png?size=160" alt="" width="80" height="80" loading="lazy">
+          <div><p class="nombre">Gonzalo Germán Ruiz</p>
+          <a class="usuario" href="https://github.com/Ggr14">@ggr14</a></div>
+        </li>
+        <li class="persona">
+          <img src="https://github.com/Juampy7.png?size=160" alt="" width="80" height="80" loading="lazy">
+          <div><p class="nombre">Juan Pablo Frías</p>
+          <a class="usuario" href="https://github.com/Juampy7">@juampy7</a></div>
+        </li>
+      </ul>
+    </section>
   </main>
 
   <footer class="pie">
