@@ -270,6 +270,7 @@
   }
 
 </style>
+<script data-goatcounter="https://juampy7.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="hoja">
@@ -507,6 +508,7 @@
   <footer class="pie">
     <p>¿Hiciste una guía para otra materia? <a href="https://github.com/utn-ando/utn-ando.github.io#sumar-una-guía">Sumala al índice</a>.</p>
     <p>UTN Ando no es un sitio oficial de la Universidad Tecnológica Nacional.</p>
+    <p>Contamos las visitas con GoatCounter, sin cookies ni datos personales.</p>
   </footer>
 </div>
 
@@ -539,7 +541,7 @@
     if (e.key === 'Escape') { buscar.value = ''; aplicar(); }
     if (e.key === 'Enter' && buscar.value.trim()) {
       const a = document.querySelector('.guias li:not([hidden]) a.guia');
-      if (a) location.href = a.href;
+      if (a) { contar(a); location.href = a.href; }
     }
   });
   chips.forEach(c => c.addEventListener('click', () => {
@@ -563,6 +565,16 @@
   }
   revelar();
 
+  // Estadísticas (GoatCounter, sin cookies): cuenta qué guía se abre y cuánta gente quiere sumar la suya
+  function evento(path, title) {
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true });
+  }
+  function contar(a) {
+    const nombre = a.querySelector('.verbo').textContent.trim();
+    evento('guia/' + nombre, 'Guía: ' + nombre);
+  }
+  document.querySelectorAll('a.guia').forEach(a => a.addEventListener('click', () => contar(a)));
+  document.querySelectorAll('a[href*="#sumar-una-gu"]').forEach(a => a.addEventListener('click', () => evento('sumar-guia', 'Sumá tu guía')));
 </script>
 </body>
 </html>
