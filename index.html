@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=Caveat:wght@700&family=Courier+Prime:wght@400;700&family=Lexend:wght@400;600&display=swap">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -139,7 +139,11 @@
   }
 }
 </script>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+  document.documentElement.classList.add('js');
+  // Modo elegido antes de pintar, para evitar el parpadeo (si nunca lo tocó, sigue al dispositivo)
+  try { var t = localStorage.getItem('utn-ando-tema'); if (t === 'claro' || t === 'oscuro') document.documentElement.dataset.tema = t; } catch (e) {}
+</script>
 <style>
   :root {
     --mesa: #cfcfca; --hoja: #f6f6f2; --tinta: #161616; --tenue: #4a4a48; --linea: #16161640;
@@ -147,13 +151,19 @@
     --titulo: 'Big Shoulders Display', 'Arial Narrow', Impact, sans-serif;
     --mano: 'Caveat', 'Segoe Script', cursive;
     --maquina: 'Courier Prime', 'Courier New', monospace;
+    --lectura: 'Lexend', system-ui, sans-serif;
     color-scheme: light;
   }
+  /* Modo oscuro: el del dispositivo, salvo que el visitante haya elegido uno con el botón */
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-tema="claro"]) {
       --mesa: #070707; --hoja: #171715; --tinta: #ecece6; --tenue: #b9b9b2; --linea: #ecece640;
       --campo: #0f0f0e; --toner: #ffffff12; --nota: #ff7ab8; color-scheme: dark;
     }
+  }
+  :root[data-tema="oscuro"] {
+    --mesa: #070707; --hoja: #171715; --tinta: #ecece6; --tenue: #b9b9b2; --linea: #ecece640;
+    --campo: #0f0f0e; --toner: #ffffff12; --nota: #ff7ab8; color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -187,6 +197,13 @@
   }
   .cabecera a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; }
   .marca { font-weight: 700; text-decoration: none; }
+  .acciones { display: flex; align-items: center; gap: 4px; margin-left: auto; }
+  /* Botón de tema: discreto, un ícono pequeño en el color tenue */
+  .tema {
+    display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0;
+    background: transparent; color: var(--tenue); cursor: pointer;
+  }
+  .tema:hover { color: var(--tinta); }
 
   /* El resaltador: banda de color con texto siempre negro */
   mark {
@@ -236,9 +253,10 @@
   .guia { display: grid; gap: 6px 28px; padding: 20px 0; color: inherit; text-decoration: none; }
   .verbo { font: 900 clamp(2.6rem, 10vw, 3.8rem)/.92 var(--titulo); text-transform: uppercase; overflow-wrap: normal; }
   .datos { display: block; }
-  .materia { display: block; font-weight: 700; font-size: 1.12rem; }
-  .detalle { display: block; max-width: 62ch; margin-top: 4px; font-size: .95rem; }
-  .autor { display: block; margin-top: 6px; color: var(--tenue); font-size: .88rem; }
+  /* Lo que describe a cada guía se lee en Lexend; la máquina de escribir queda para el resto del apunte */
+  .materia { display: block; font: 600 1.08rem/1.35 var(--lectura); }
+  .detalle { display: block; max-width: 58ch; margin-top: 6px; font: 400 .95rem/1.6 var(--lectura); }
+  .autor { display: block; margin-top: 8px; color: var(--tenue); font: 400 .85rem/1.4 var(--lectura); }
   .guia:hover .materia, .guia:focus-visible .materia { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
   .guia:hover mark, .guia:focus-visible mark { background-size: 100% 100%; }
   @media (min-width: 820px) {
@@ -276,7 +294,12 @@
 <div class="hoja">
   <header class="cabecera">
     <a class="marca" href="/">UTN ANDO · UTN-FRT · TUCUMÁN</a>
-    <a href="https://github.com/utn-ando/utn-ando.github.io#sumar-una-guía">Sumá tu guía</a>
+    <div class="acciones">
+      <a href="https://github.com/utn-ando/utn-ando.github.io#sumar-una-guía">Sumá tu guía</a>
+      <button type="button" class="tema" id="tema" aria-label="Cambiar a modo oscuro" title="Cambiar a modo oscuro">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+      </button>
+    </div>
   </header>
 
   <main>
@@ -312,7 +335,7 @@
             <span class="verbo" id="g1v"><mark>newtoneando</mark></span>
             <span class="datos">
               <span class="materia" id="g1m">Física I</span>
-              <span class="detalle" id="g1d">Teoría por unidad, trabajos prácticos con respuestas, parciales resueltos paso a paso y simuladores 2D y 3D de cinemática, dinámica, energía, choques, estática, rígido, oscilaciones, ondas, fluidos y óptica.</span>
+              <span class="detalle" id="g1d">Toda la Física I explicada por unidad, con prácticos con respuestas, parciales resueltos paso a paso y simuladores para ver cada fenómeno en acción.</span>
               <span class="autor">Por juampy7</span>
             </span>
           </a>
@@ -328,7 +351,7 @@
             <span class="verbo" id="g2v"><mark>operando</mark></span>
             <span class="datos">
               <span class="materia" id="g2m">Sistemas Operativos</span>
-              <span class="detalle" id="g2d">Terminal simulada, planificador, semáforos, banquero, memoria virtual y disco. Los TP 1 a 12 resueltos, separados en los cuatro parciales.</span>
+              <span class="detalle" id="g2d">Sistemas Operativos para practicar: laboratorios interactivos de los temas principales y todos los prácticos resueltos, ordenados por parcial.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -338,7 +361,7 @@
             <span class="verbo" id="g3v"><mark>integrando</mark></span>
             <span class="datos">
               <span class="materia" id="g3m">Análisis Matemático II</span>
-              <span class="detalle" id="g3d">Laboratorios 3D de derivación e integración, ejercicios resueltos de los TP y finales resueltos.</span>
+              <span class="detalle" id="g3d">Análisis Matemático II con laboratorios en 3D para visualizar derivadas e integrales, los prácticos resueltos y finales con su resolución.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -348,7 +371,7 @@
             <span class="verbo" id="g4v"><mark>induciendo</mark></span>
             <span class="datos">
               <span class="materia" id="g4m">Física II</span>
-              <span class="detalle" id="g4d">Simuladores de campos, circuitos, ondas y calor, los 19 trabajos prácticos y parciales y finales resueltos.</span>
+              <span class="detalle" id="g4d">Física II con simuladores para ver cómo se comportan los campos, los circuitos, las ondas y el calor, más los prácticos y los exámenes resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -358,7 +381,7 @@
             <span class="verbo" id="g5v"><mark>programando</mark></span>
             <span class="datos">
               <span class="materia" id="g5m">Paradigmas de Programación</span>
-              <span class="detalle" id="g5d">POO con Java, Swing, SQL y JDBC para el primer parcial; Haskell y Prolog para el segundo. Cuestionarios, tarjetas de memoria y laboratorios.</span>
+              <span class="detalle" id="g5d">Paradigmas de Programación ordenado por parcial: objetos y bases de datos para el primero, programación funcional y lógica para el segundo. Con cuestionarios, tarjetas de memoria y laboratorios.</span>
               <span class="autor">Por juampy7</span>
             </span>
           </a>
@@ -368,7 +391,7 @@
             <span class="verbo" id="g6v"><mark>sintaxiando</mark></span>
             <span class="datos">
               <span class="materia" id="g6m">Sintaxis y Semántica de los Lenguajes</span>
-              <span class="detalle" id="g6d">Teoría, gráficos de autómatas, defensas de TP, laboratorios con tiempo y simulacros de parcial.</span>
+              <span class="detalle" id="g6d">Sintaxis y Semántica de los Lenguajes con teoría, autómatas ilustrados, ayuda para defender los prácticos y simulacros de parcial con tiempo.</span>
               <span class="autor">Por ggr14</span>
             </span>
           </a>
@@ -384,7 +407,7 @@
             <span class="verbo" id="g7v"><mark>economizando</mark></span>
             <span class="datos">
               <span class="materia" id="g7m">Economía</span>
-              <span class="detalle" id="g7d">Microeconomía y macroeconomía con gráficas interactivas, los trabajos prácticos y los parciales de la cátedra resueltos.</span>
+              <span class="detalle" id="g7d">Microeconomía y macroeconomía explicadas con gráficas interactivas, con los prácticos y los parciales de la cátedra resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -394,7 +417,7 @@
             <span class="verbo" id="g8v"><mark>backeando</mark></span>
             <span class="datos">
               <span class="materia" id="g8m">Desarrollo de Software: backend</span>
-              <span class="detalle" id="g8d">Backend desde cero: POO, Git, C#, arquitectura, ASP.NET Core, Entity Framework, seguridad y pruebas.</span>
+              <span class="detalle" id="g8d">El lado servidor de una aplicación explicado desde cero: cómo se organiza, se conecta con los datos, se protege y se prueba.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -404,7 +427,7 @@
             <span class="verbo" id="g9v"><mark>fronteando</mark></span>
             <span class="datos">
               <span class="materia" id="g9m">Desarrollo de Software: frontend</span>
-              <span class="detalle" id="g9d">Frontend desde cero: HTML, CSS, JavaScript y React, según las unidades 4 y 5 de la materia.</span>
+              <span class="detalle" id="g9d">El lado visible de una aplicación explicado desde cero, siguiendo las unidades 4 y 5 de la materia.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -414,7 +437,7 @@
             <span class="verbo" id="g10v"><mark>diseñando</mark></span>
             <span class="datos">
               <span class="materia" id="g10m">Diseño de Sistemas de Información</span>
-              <span class="detalle" id="g10d">Metodologías, arquitectura, interfaces, UX, procesos, patrones GRASP y GoF y pruebas, con los parciales resueltos.</span>
+              <span class="detalle" id="g10d">Diseño de Sistemas de Información: cómo se planifica, se organiza y se prueba un sistema, con los parciales resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -424,7 +447,7 @@
             <span class="verbo" id="g11v"><mark>iterando</mark></span>
             <span class="datos">
               <span class="materia" id="g11m">Análisis Numérico (Matemática Superior)</span>
-              <span class="detalle" id="g11d">Raíces, interpolación, regresión, EDO, Laplace y Fourier con gráficas interactivas, los TP 1 a 9 y los parciales resueltos.</span>
+              <span class="detalle" id="g11d">Análisis Numérico con gráficas interactivas para entender cada método, los prácticos y los parciales resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -434,7 +457,7 @@
             <span class="verbo" id="g12v"><mark>modulando</mark></span>
             <span class="datos">
               <span class="materia" id="g12m">Comunicación de Datos</span>
-              <span class="detalle" id="g12d">Teoría, laboratorios interactivos, preguntas abiertas corregidas al instante y los parciales y finales de la cátedra resueltos.</span>
+              <span class="detalle" id="g12d">Comunicación de Datos con teoría, laboratorios interactivos, preguntas abiertas que se corrigen al instante y los parciales y finales de la cátedra resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -444,7 +467,7 @@
             <span class="verbo" id="g13v"><mark>probando</mark></span>
             <span class="datos">
               <span class="materia" id="g13m">Probabilidad y Estadística</span>
-              <span class="detalle" id="g13d">Laboratorios interactivos, tablas, preguntas abiertas corregidas al instante y los TP 1 a 6 resueltos.</span>
+              <span class="detalle" id="g13d">Probabilidad y Estadística con laboratorios interactivos, tablas para consultar, preguntas que se corrigen al instante y los prácticos resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -454,7 +477,7 @@
             <span class="verbo" id="g14v"><mark>consultando</mark></span>
             <span class="datos">
               <span class="materia" id="g14m">Bases de Datos (Gestión de Datos)</span>
-              <span class="detalle" id="g14d">Modelo entidad-relación, álgebra, normalización, SQL, transacciones y NoSQL, con un motor SQLite real en el navegador.</span>
+              <span class="detalle" id="g14d">Bases de datos desde el diseño hasta las consultas, con un motor real dentro del navegador para practicar sin instalar nada.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -464,7 +487,7 @@
             <span class="verbo" id="g15v"><mark>cifrando</mark></span>
             <span class="datos">
               <span class="materia" id="g15m">Seguridad Informática</span>
-              <span class="detalle" id="g15d">Riesgo y PPPI, respaldos, criptografía, Kerberos, malware, auditoría y forensia, con laboratorios, parciales modelo y los TP resueltos.</span>
+              <span class="detalle" id="g15d">Seguridad Informática: cómo se protegen los sistemas y la información, con laboratorios, parciales modelo y los prácticos resueltos.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -474,7 +497,7 @@
             <span class="verbo" id="g16v"><mark>prototipando</mark></span>
             <span class="datos">
               <span class="materia" id="g16m">Diseño UX para Productos Digitales</span>
-              <span class="detalle" id="g16d">Design Thinking, investigación con usuarios, personas, MVP, prototipos, usabilidad y accesibilidad, con laboratorios y un proyecto real resuelto.</span>
+              <span class="detalle" id="g16d">Diseño UX paso a paso: cómo entender a los usuarios y convertir una idea en un producto fácil de usar, con laboratorios y un proyecto real resuelto.</span>
               <span class="autor">Por franco704</span>
             </span>
           </a>
@@ -575,6 +598,26 @@
   }
   document.querySelectorAll('a.guia').forEach(a => a.addEventListener('click', () => contar(a)));
   document.querySelectorAll('a[href*="#sumar-una-gu"]').forEach(a => a.addEventListener('click', () => evento('sumar-guia', 'Sumá tu guía')));
+
+  // Modo claro u oscuro: el botón cambia al opuesto del que se ve y lo recuerda en este navegador
+  const raiz = document.documentElement;
+  const botonTema = document.getElementById('tema');
+  const oscuroDelSistema = matchMedia('(prefers-color-scheme: dark)');
+  const modoActual = () => raiz.dataset.tema || (oscuroDelSistema.matches ? 'oscuro' : 'claro');
+  function pintarBoton() {
+    const texto = modoActual() === 'oscuro' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    botonTema.setAttribute('aria-label', texto);
+    botonTema.title = texto;
+  }
+  botonTema.addEventListener('click', () => {
+    const nuevo = modoActual() === 'oscuro' ? 'claro' : 'oscuro';
+    raiz.dataset.tema = nuevo;
+    try { localStorage.setItem('utn-ando-tema', nuevo); } catch (e) {}
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', nuevo === 'oscuro' ? '#070707' : '#cfcfca'));
+    pintarBoton();
+  });
+  oscuroDelSistema.addEventListener('change', pintarBoton);
+  pintarBoton();
 </script>
 </body>
 </html>
