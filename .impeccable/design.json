@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T05:30:00Z",
+  "title": "Design System: UTN Ando",
+  "extensions": {
+    "colorMeta": {
+      "toner-ink": { "role": "primary", "displayName": "Tóner negro", "canonical": "#161616" },
+      "photocopy-paper": { "role": "neutral", "displayName": "Papel de fotocopia", "canonical": "#f6f6f2" },
+      "marker-yellow": { "role": "secondary", "displayName": "Amarillo fibrón", "canonical": "#ffe600" },
+      "marker-pink": { "role": "secondary", "displayName": "Rosa fibrón", "canonical": "#ff4fa3" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "El título de la página, en mayúsculas." },
+      "guide-name": { "displayName": "Nombre de guía", "purpose": "El gerundio de cada guía, siempre resaltado." }
+    },
+    "shadows": [
+      { "name": "paper-lift", "value": "0 24px 50px -24px #000a", "purpose": "Solo la hoja flota sobre la mesa." }
+    ],
+    "motion": [
+      { "name": "marker-sweep", "value": "clip-path .75s cubic-bezier(.22, 1, .36, 1)", "purpose": "El resaltador barre de izquierda a derecha al aparecer." }
+    ],
+    "breakpoints": [
+      { "name": "hoja-completa", "value": "640px" },
+      { "name": "fila-en-dos-columnas", "value": "820px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Search field",
+      "kind": "input",
+      "refersTo": "search-field",
+      "description": "Buscador con etiqueta visible y borde grueso de tinta.",
+      "html": "<label class=\"ds-field\"><span>Buscá tu materia:</span><input type=\"search\" placeholder=\"SQL, semáforos, Gauss, AM2…\"></label>",
+      "css": ".ds-field{display:block;font:700 1rem 'Courier Prime',monospace;color:#161616}.ds-field span{display:block;margin-bottom:8px}.ds-field input{width:100%;min-height:52px;padding:12px 14px;font:400 1.1rem 'Courier Prime',monospace;color:#161616;background:#fff;border:3px solid #161616;border-radius:0}.ds-field input:focus-visible{outline:3px solid #161616;outline-offset:3px}"
+    },
+    {
+      "name": "Year chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filtro por año; el seleccionado se invierte.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">2.º año</button> <button class=\"ds-chip\" aria-pressed=\"true\">Todas</button>",
+      "css": ".ds-chip{min-height:44px;padding:0 12px;font:700 .92rem 'Courier Prime',monospace;color:#161616;background:transparent;border:2px solid #161616;border-radius:0;cursor:pointer}.ds-chip[aria-pressed=true]{background:#161616;color:#f6f6f2}.ds-chip:focus-visible{outline:3px solid #161616;outline-offset:3px}"
+    },
+    {
+      "name": "Guide row",
+      "kind": "custom",
+      "description": "Fila de guía: gerundio resaltado a la izquierda, datos a la derecha.",
+      "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-name\"><mark>operando</mark></span><span><b>Sistemas Operativos</b><br><small>Terminal simulada, planificador, semáforos.</small></span></a>",
+      "css": ".ds-row{display:grid;grid-template-columns:5fr 6fr;gap:6px 28px;align-items:center;padding:24px 0;color:#161616;text-decoration:none;border-bottom:1px solid #16161640;font:400 .95rem 'Courier Prime',monospace}.ds-name{font:900 3.4rem/.92 'Big Shoulders Display',sans-serif;text-transform:uppercase}.ds-row mark{--m:#ff4fa3;color:#161616;padding:0 .14em;margin:0 -.14em;background:linear-gradient(var(--m),var(--m)) 0 82%/100% 78% no-repeat}.ds-row:hover b{text-decoration:underline;text-underline-offset:4px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "El apunte de la cátedra",
+    "overview": "La página es una hoja fotocopiada que todos los estudiantes conocen: tóner negro sobre papel de copiadora, una grapa torcida y bordes oscurecidos. Cada guía es una línea del apunte, marcada con un resaltador distinto.",
+    "keyCharacteristics": [
+      "Una sola hoja centrada sobre una mesa gris, con grapa y bordes de tóner.",
+      "Gerundios gigantes en tipografía condensada, cada uno con su resaltador.",
+      "Texto a máquina de escribir para todo lo que se lee.",
+      "Cero redondeos: bordes rectos y líneas gruesas de tinta."
+    ],
+    "rules": [
+      { "name": "The Marker-Only Rule", "body": "El color existe solo como resaltador sobre texto.", "section": "colors" },
+      { "name": "The Black-On-Marker Rule", "body": "El texto sobre un resaltador es siempre #161616, en claro y en oscuro.", "section": "colors" },
+      { "name": "The Whole-Word Rule", "body": "Un gerundio nunca se parte a mitad de palabra.", "section": "typography" },
+      { "name": "The Paper-Only Rule", "body": "Solo la hoja tiene sombra.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar el resaltador como único color, con texto #161616.",
+      "Do mantener cada gerundio entero y en mayúsculas en Big Shoulders Display 900.",
+      "Do mantener los objetivos táctiles en 44 px o más."
+    ],
+    "donts": [
+      "Don't usar tarjetas, íconos decorativos, sombras de interfaz ni esquinas redondeadas.",
+      "Don't poner texto claro sobre un resaltador, ni en modo oscuro.",
+      "Don't usar color de resaltador en fondos, bordes o botones."
+    ]
+  }
+}
