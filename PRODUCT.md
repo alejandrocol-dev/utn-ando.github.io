@@ -34,7 +34,7 @@ Sitio estático en GitHub Pages (`utn-ando.github.io`), un único `index.html`. 
 
 ## Brand Commitments
 
-El nombre "UTN Ando" y los nombres-gerundio de cada guía (operando, integrando, induciendo, aprendiendo, sintaxiando, economizando, backeando, fronteando, diseñando, iterando, modulando, probando, consultando, cifrando, prototipando) son la marca. El aspecto visual no es obligatorio: el usuario pidió rehacerlo desde cero con la misma información.
+El nombre "UTN Ando" y los nombres-gerundio de cada guía (operando, integrando, induciendo, programando, sintaxiando, economizando, backeando, fronteando, diseñando, iterando, modulando, probando, consultando, cifrando, prototipando) son la marca. El aspecto visual no es obligatorio: el usuario pidió rehacerlo desde cero con la misma información.
 
 ## Evidence on Hand
 
