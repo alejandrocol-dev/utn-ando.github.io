@@ -46,6 +46,11 @@ typography:
     fontFamily: "Courier Prime, Courier New, monospace"
     fontSize: "0.92rem"
     fontWeight: 700
+  reading:
+    fontFamily: "Lexend, system-ui, sans-serif"
+    fontSize: "0.95rem"
+    fontWeight: 400
+    lineHeight: 1.6
   handwriting:
     fontFamily: "Caveat, Segoe Script, cursive"
     fontSize: "1.9rem"
@@ -121,6 +126,7 @@ Tinta negra y papel casi blanco, más ocho colores de resaltador. El color nunca
 
 **Display Font:** Big Shoulders Display (con Arial Narrow, Impact)
 **Body Font:** Courier Prime (con Courier New)
+**Reading Font:** Lexend (con la sans del sistema), para lo que describe a cada guía
 **Handwriting:** Caveat, una sola vez
 
 **Character:** Un condensado pesado de cartel contra una máquina de escribir tranquila. El contraste de escala es el diseño.
@@ -129,7 +135,8 @@ Tinta negra y papel casi blanco, más ocho colores de resaltador. El color nunca
 - **Display** (900, clamp(3.1rem, 10vw, 5.6rem), 0.88): el título de la página, en mayúsculas.
 - **Headline** (900, 2.2rem, 1): los años y "El equipo original", con una línea gruesa debajo.
 - **Guide name** (900, clamp(2.6rem, 10vw, 3.8rem), 0.92): el gerundio de cada guía, en mayúsculas y siempre resaltado.
-- **Body** (400, 1rem, 1.55): descripciones y bajada, con un máximo de 62 a 64 caracteres por línea.
+- **Body** (400, 1rem, 1.55): la bajada y el resto del apunte, en Courier Prime.
+- **Reading** (Lexend 400, 0.95rem, 1.6): la descripción de cada guía, con un máximo de 58 caracteres por línea; la materia va en Lexend 600 a 1.08rem y el autor en 0.85rem.
 - **Label** (700, 0.92rem): etiquetas, chips, nombres de materia en negrita.
 
 ### Named Rules
@@ -169,6 +176,11 @@ Rectos. Radio 0 en todos lados: campos, chips, retratos y la grapa (una barra de
 
 ### Highlighter mark
 - **Style:** banda de color al 78 % del alto, desplazada hacia abajo como un trazo de fibrón, con texto negro.
+
+### Theme toggle (modo claro u oscuro)
+- **Style:** ícono de un círculo medio lleno, dibujado en SVG, 18 px, sin borde ni fondo, en tinta tenue; en hover pasa a tinta. Área táctil de 44 × 44 px.
+- **Place:** al final de la cabecera, a la derecha de "Sumá tu guía".
+- **Behavior:** cambia al modo opuesto del que se ve, lo recuerda en el navegador y, si nunca se tocó, sigue al dispositivo.
 
 ### Signature (retratos del equipo)
 - Foto de GitHub en blanco y negro con contraste alto y una trama de puntos de semitono encima, borde de 2 px, 76 px. Si la imagen falla, quedan las iniciales.
