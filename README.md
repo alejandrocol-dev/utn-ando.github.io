@@ -7,7 +7,7 @@
 Todo está en `index.html` (se puede editar desde la web de GitHub con el lápiz):
 
 1. Copiá un `<li>…</li>` completo dentro del año que corresponda.
-2. Cambiá el `href`, el color `--c` (el principal de tu guía), el verbo, la materia, el detalle y el autor.
+2. Cambiá el `href`, el color del resaltador `--m`, las siglas de búsqueda `data-alias`, los `id` (`g…v`, `g…m`, `g…d`, que deben ser únicos), el verbo, la materia, el detalle y el autor. Si es de un año nuevo, copiá también la `<section>` del año y sumá su botón en el filtro.
 3. Sumala también a la lista del bloque `application/ld+json` del `<head>` (sirve para Google).
 
 En uno o dos minutos se publica sola.
